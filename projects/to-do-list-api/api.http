@@ -1,0 +1,25 @@
+### Obtener todas las tareas
+GET http://localhost:3000/tareas
+
+### Obtener tarea por id
+GET http://localhost:3000/tareas/b8a68264-e65a-4ca6-8033-498982972030
+
+### Actualizar el status de la tarea
+PUT http://localhost:3000/tareas/b62dc552-d67e-4fe7-aabb-58770c628854
+Content-Type: application/json
+
+{
+    "task": "Aprender Js",
+    "status": true
+}
+### Crear una tarea nueva
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{
+    "task": "Aprender Express.Js",
+    "status": false
+}
+
+### Eliminar una tarea
+DELETE http://localhost:3000/tareas/b4dbdd14-9cc1-4354-82bb-12e91a32f401
