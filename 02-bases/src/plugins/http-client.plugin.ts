@@ -1,12 +1,10 @@
-const axios = require('axios')
+import axios from 'axios'
 
 const httpClientPlugin = {
-  get: async (url) => {
+  get: async (url: string) => {
     const response = await axios.get(url)
     return response.data
   }
 }
 
-module.exports = {
-  http: httpClientPlugin
-}
+export const http = httpClientPlugin

@@ -1,10 +1,17 @@
-const users = [
+type Callback = (err?: string, user?: User) => void
+
+interface User {
+  id: number
+  name: string
+} 
+
+const users: User[] = [
   { id: 1, name: 'John Doe' },
   { id: 2, name: 'Jane Doe' },
   { id: 3, name: 'Bob Smith' }
 ]
 
-function getUserById (id, callback) {
+function getUserById (id:number, callback: Callback) {
   const user = users.find(function (user) {
     return user.id === id
   })
@@ -13,7 +20,7 @@ function getUserById (id, callback) {
     return callback(`Usuario no encontrado con id: ${id}`)
   }
 
-  callback(null, user)
+  callback(undefined, user)
 }
 
 module.exports = {
